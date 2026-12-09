@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $L,R\\in M_2(\\mathbb C)$ with $L^*L+R^*R=I_2$",
+      "id": "normalized-transition-pair",
+      "lean_fragment": "  ∀ l r : Matrix (Fin 2) (Fin 2) ℂ, lᴴ * l + rᴴ * r = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every integer $M\\ge 3$, consider the nearest-neighbor open quantum walk on $\\{0,\\ldots,M\\}$ with absorbing endpoints. Is the following true?",
+      "id": "segment-and-interior-start",
+      "lean_fragment": "    ∀ m : ℕ, 3 ≤ m → ∃ h j : ℕ → ℕ → ℝ,\n      (∀ k, 1 ≤ k → k ≤ m - 1 → j m k = -j m (m - k)) ∧\n      ∀ k, 1 ≤ k → k ≤ m - 1 → ∀ ρ : Matrix (Fin 2) (Fin 2) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are real coefficient functions $h,j$ of $(M,k)$, chosen for the pair $(L,R)$ and the interval",
+      "id": "shared-real-coefficients",
+      "lean_fragment": "    ∀ m : ℕ, 3 ≤ m → ∃ h j : ℕ → ℕ → ℝ,\n      (∀ k, 1 ≤ k → k ≤ m - 1 → j m k = -j m (m - k)) ∧\n      ∀ k, 1 ≤ k → k ≤ m - 1 → ∀ ρ : Matrix (Fin 2) (Fin 2) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $j(M,k)=-j(M,M-k)$ for every $1\\le k\\le M-1$",
+      "id": "reflection-antisymmetry",
+      "lean_fragment": "      (∀ k, 1 ≤ k → k ≤ m - 1 → j m k = -j m (m - k)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial position is $k$ and $\\rho\\in M_2(\\mathbb C)$ is positive semidefinite with trace one.",
+      "id": "initial-density",
+      "lean_fragment": "/-- Positive semidefinite complex matrix of trace one. -/\ndef JacqLardizabalOQW.IsDensity (ρ : Matrix (Fin 2) (Fin 2) ℂ) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each interior site $L$ acts on a left step and $R$ acts on a right step. The first absorption time $\\tau$ is the first visit to $\\{0,M\\}$. Let $\\mathcal A_n(k,M)$ be the length-$n$ step words whose strict prefixes stay in the interior and whose last step reaches an endpoint.",
+      "id": "first-absorption-event",
+      "lean_fragment": "def JacqLardizabalOQW.position (k : ℕ) (w : List Bool) (t : ℕ) : ℤ :=\n  (k : ℤ) + ((w.take t).map (fun b => if b then (1 : ℤ) else -1)).sum\n\n/-- The last step reaches a boundary and all strict prefixes stay in the interior. -/\ndef JacqLardizabalOQW.firstAbsorbs (m k : ℕ) (w : List Bool) : Prop :=\n  (∀ t, t < w.length →\n    0 < JacqLardizabalOQW.position k w t ∧ JacqLardizabalOQW.position k w t < (m : ℤ)) ∧\n    (JacqLardizabalOQW.position k w w.length = 0 ∨\n      JacqLardizabalOQW.position k w w.length = (m : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $w\\in\\mathcal A_n(k,M)$ let $W_w=K_n\\cdots K_1$, where $K_s$ is the step matrix at step $s$. Use the first-absorption series\n\n$$\nE_{k,\\rho}(\\tau)=\\sum_{n\\ge 1} n\\sum_{w\\in\\mathcal A_n(k,M)}\n  \\operatorname{Tr}(W_w\\rho W_w^*).\n$$",
+      "id": "ordered-path-trace",
+      "lean_fragment": "  exact (((List.replicate n [false, true]).sections).map (fun w =>\n    if JacqLardizabalOQW.firstAbsorbs m k w then\n      (Matrix.trace (JacqLardizabalOQW.wordOperator l r w * ρ *\n        (JacqLardizabalOQW.wordOperator l r w)ᴴ)).re else 0)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nE_{k,\\rho}(\\tau)=\\sum_{n\\ge 1} n\\sum_{w\\in\\mathcal A_n(k,M)}\n  \\operatorname{Tr}(W_w\\rho W_w^*).\n$$",
+      "id": "first-absorption-series",
+      "lean_fragment": "noncomputable def JacqLardizabalOQW.meanHittingTime (l r : Matrix (Fin 2) (Fin 2) ℂ) (m k : ℕ)\n    (ρ : Matrix (Fin 2) (Fin 2) ℂ) : ℝ≥0∞ :=\n  ∑' n : ℕ, (n : ℝ≥0∞) * ENNReal.ofReal (JacqLardizabalOQW.absorbedMass l r m k ρ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and such that, for every such $k$ and every initial density matrix $\\rho$, the first-absorption mean is finite and satisfies",
+      "id": "finite-mean",
+      "lean_fragment": "      ∀ k, 1 ≤ k → k ≤ m - 1 → ∀ ρ : Matrix (Fin 2) (Fin 2) ℂ,\n        JacqLardizabalOQW.IsDensity ρ →\n        JacqLardizabalOQW.meanHittingTime l r m k ρ ≠ ⊤ ∧\n        (JacqLardizabalOQW.meanHittingTime l r m k ρ).toReal =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nE_{k,\\rho}(\\tau)\n=1+h(M,M-k)\\rho_{11}+h(M,k)\\rho_{22}+j(M,k)\\operatorname{Re}(\\rho_{12}).\n$$",
+      "id": "affine-formula",
+      "lean_fragment": "        (JacqLardizabalOQW.meanHittingTime l r m k ρ).toReal =\n          1 + h m (m - k) * (ρ 0 0).re + h m k * (ρ 1 1).re + j m k * (ρ 0 1).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b55be0f44f0d5974cc27f055e81fbcd5ea108ef2",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the conjecture for normalized complex two-dimensional transition pairs, including the density quantifier and the coefficient reflection identity.",
+      "credit": "Thomas S. Jacq and Carlos F. Lardizabal proposed the universal form in Remark 5.3. Their Theorem 1.6 and Corollary 5.2 give particular forms. TrureTuring supplies the later fixed formal refutation.",
+      "motivation": "The conjectured formula would determine the first-absorption mean on a finite segment from two diagonal density entries and the real part of the upper-right entry.",
+      "statement": "For every $L,R\\in M_2(\\mathbb C)$ with $L^*L+R^*R=I_2$ and every integer $M\\ge 3$, consider the nearest-neighbor open quantum walk on $\\{0,\\ldots,M\\}$ with absorbing endpoints. Is the following true? There are real coefficient functions $h,j$ of $(M,k)$, chosen for the pair $(L,R)$ and the interval, such that $j(M,k)=-j(M,M-k)$ for every $1\\le k\\le M-1$ and such that, for every such $k$ and every initial density matrix $\\rho$, the first-absorption mean is finite and satisfies\n\n$$\nE_{k,\\rho}(\\tau)\n=1+h(M,M-k)\\rho_{11}+h(M,k)\\rho_{22}+j(M,k)\\operatorname{Re}(\\rho_{12}).\n$$",
+      "title": "Jacq–Lardizabal mean hitting time conjecture for the open quantum gambler’s ruin"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化了任意归一化的二阶复数转移矩阵对的猜想，保留对所有初始密度矩阵的要求及系数的反射反对称性。",
+      "credit": "Thomas S. Jacq 和 Carlos F. Lardizabal 在 Remark 5.3 提出一般猜想，并在定理 1.6 和推论 5.2 给出特定转移对的公式。TrureTuring 给出后续固定版本的形式化否证。",
+      "motivation": "猜想若成立，只需初始密度矩阵的两个对角元和右上角元素的实部，就能确定有限区间上的首吸收均值。",
+      "statement": "对任意满足 $L^*L+R^*R=I_2$ 的 $L,R\\in M_2(\\mathbb C)$ 和任意整数 $M\\ge 3$，考虑 $\\{0,\\ldots,M\\}$ 上两端吸收的最近邻开放量子游走。是否存在依矩阵对 $(L,R)$ 和区间选取的实值系数函数 $h,j$，使每个 $1\\le k\\le M-1$ 都满足 $j(M,k)=-j(M,M-k)$，且对每个这样的 $k$ 及每个初始密度矩阵 $\\rho$，首次吸收时间的均值有限并满足下式？\n\n$$\nE_{k,\\rho}(\\tau)\n=1+h(M,M-k)\\rho_{11}+h(M,k)\\rho_{22}+j(M,k)\\operatorname{Re}(\\rho_{12}).\n$$",
+      "title": "开放量子赌徒破产问题的 Jacq–Lardizabal 平均首达时间猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174501-1C0C-JacqLardizabalOQWGamblerMeanHittingTime",
+  "review_scope": {
+    "boundary_cases": "An interior start excludes time-zero absorption. Reflection preserves the interior range and forces the midpoint coefficient to vanish when an interior midpoint exists.",
+    "correspondence": {
+      "conclusion": "For each pair and interval, common real functions satisfy reflection antisymmetry for j and the finite affine mean equality for every interior start and density.",
+      "correspondence": "The frozen README and Target encode the same first-absorption words, ordered branch trace and weighted series. The one-based paper entries 11, 22 and 12 are Lean entries 0 0, 1 1 and 0 1.",
+      "definitions": "Equation (1.1) defines density matrices and (1.14) defines the steps. The first-visit path traces and weighting in (2.11)–(2.12) are applied to the endpoint monitoring of (5.1)–(5.3).",
+      "hypotheses": "A normalized pair of complex two-by-two left and right matrices acts on the nearest-neighbor walk on the segment from zero to m, with m at least three and positive-semidefinite trace-one initial density at any interior start.",
+      "reviewer": "site-review-U5xjqFxCwP8XDBMO8Tql3pDeGk0iVGSM3Us-LJqKr58",
+      "scope": "The registration takes the paper’s first-visit sum (2.12) for the two endpoints. When absorption probability is below one, the expression in (5.4) instead adds one to the derivative term. The fixed refutation witnesses absorb with probability one and distinguish the two means under both conventions.",
+      "source_statement": "The source is arXiv:1701.08400v3, p. 19, §5, Remark 5.3, equation (5.33) and its continuation on the normalized-pair quantifier. The finite interval convention is in Theorem 1.7."
+    },
+    "dependencies": "The frozen file imports Mathlib. The standalone solution imports the frozen Target and the pinned TrureTuring refutation. Proof checking is assigned to the repository CI.",
+    "domains": "Complex two-dimensional internal states and transition matrices, natural interval and start indices, integer positions, Boolean words, real coefficients, and extended nonnegative first-absorption sums.",
+    "nonvacuity": "Left identity and right zero give a normalized walk, and rank-one projections give admissible densities. The pinned counterexample instantiates the allowed size three and start one.",
+    "preparer": "site-publication-b55be0f44f0d5974cc27f055e81fbcd5ea108ef2",
+    "reviewer": "site-review-U5xjqFxCwP8XDBMO8Tql3pDeGk0iVGSM3Us-LJqKr58",
+    "source_sha256": "2bd8ce4fa893261c733fa3025710bc8191d16b62707d534ba88d38be92ce308a",
+    "target_digest": "a47f5b74a72ab7d12118531bc6a492752bc4747c1d4ce606547e748b1f2acacd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas S. Jacq",
+      "Carlos F. Lardizabal"
+    ],
+    "locator": "arXiv:1701.08400v3, p. 19, §5, Remark 5.3, equation (5.33) and the final two sentences. The interval and transition assumptions are in §1.2, p. 5, Theorem 1.7. First visits are defined in §2.5, p. 8, equations (2.11)–(2.12), and §5, pp. 16–17.",
+    "path": "README.md",
+    "prior_credit": "Jacq and Lardizabal give the Hadamard formula in Theorem 1.6 and a first-visit generating-function representation in Theorem 1.7. Corollary 5.2, equations (5.29)–(5.30), states the proposed form for the particular family (5.5) with $0<t<1$. Remark 5.3 proposes the universal extension.",
+    "revision": "b55be0f44f0d5974cc27f055e81fbcd5ea108ef2",
+    "sha256": "2bd8ce4fa893261c733fa3025710bc8191d16b62707d534ba88d38be92ce308a"
+  },
+  "source_digest": "2bd8ce4fa893261c733fa3025710bc8191d16b62707d534ba88d38be92ce308a",
+  "sources": {
+    "README.md": {
+      "sha256": "2bd8ce4fa893261c733fa3025710bc8191d16b62707d534ba88d38be92ce308a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Matrix ENNReal\n\n/-- Branch operator in time order, with the last step composed on the left. -/\nnoncomputable def JacqLardizabalOQW.wordOperator\n    (l r : Matrix (Fin 2) (Fin 2) ℂ) (w : List Bool) : Matrix (Fin 2) (Fin 2) ℂ :=\n  (w.map (fun b => if b then r else l)).reverse.prod\n\n/-- Position after the first t steps, with true meaning a step to the right. -/\ndef JacqLardizabalOQW.position (k : ℕ) (w : List Bool) (t : ℕ) : ℤ :=\n  (k : ℤ) + ((w.take t).map (fun b => if b then (1 : ℤ) else -1)).sum\n\n/-- The last step reaches a boundary and all strict prefixes stay in the interior. -/\ndef JacqLardizabalOQW.firstAbsorbs (m k : ℕ) (w : List Bool) : Prop :=\n  (∀ t, t < w.length →\n    0 < JacqLardizabalOQW.position k w t ∧ JacqLardizabalOQW.position k w t < (m : ℤ)) ∧\n    (JacqLardizabalOQW.position k w w.length = 0 ∨\n      JacqLardizabalOQW.position k w w.length = (m : ℤ))\n\n/-- Probability of first absorption at step n, summed over the corresponding branches. -/\nnoncomputable def JacqLardizabalOQW.absorbedMass (l r : Matrix (Fin 2) (Fin 2) ℂ) (m k : ℕ)\n    (ρ : Matrix (Fin 2) (Fin 2) ℂ) (n : ℕ) : ℝ := by\n  classical\n  exact (((List.replicate n [false, true]).sections).map (fun w =>\n    if JacqLardizabalOQW.firstAbsorbs m k w then\n      (Matrix.trace (JacqLardizabalOQW.wordOperator l r w * ρ *\n        (JacqLardizabalOQW.wordOperator l r w)ᴴ)).re else 0)).sum\n\n/-- First-absorption series with each probability weighted by its step number. -/\nnoncomputable def JacqLardizabalOQW.meanHittingTime (l r : Matrix (Fin 2) (Fin 2) ℂ) (m k : ℕ)\n    (ρ : Matrix (Fin 2) (Fin 2) ℂ) : ℝ≥0∞ :=\n  ∑' n : ℕ, (n : ℝ≥0∞) * ENNReal.ofReal (JacqLardizabalOQW.absorbedMass l r m k ρ n)\n\n/-- Positive semidefinite complex matrix of trace one. -/\ndef JacqLardizabalOQW.IsDensity (ρ : Matrix (Fin 2) (Fin 2) ℂ) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1\n\n/-- The proposed universal formula in Jacq and Lardizabal, Remark 5.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ l r : Matrix (Fin 2) (Fin 2) ℂ, lᴴ * l + rᴴ * r = 1 →\n    ∀ m : ℕ, 3 ≤ m → ∃ h j : ℕ → ℕ → ℝ,\n      (∀ k, 1 ≤ k → k ≤ m - 1 → j m k = -j m (m - k)) ∧\n      ∀ k, 1 ≤ k → k ≤ m - 1 → ∀ ρ : Matrix (Fin 2) (Fin 2) ℂ,\n        JacqLardizabalOQW.IsDensity ρ →\n        JacqLardizabalOQW.meanHittingTime l r m k ρ ≠ ⊤ ∧\n        (JacqLardizabalOQW.meanHittingTime l r m k ρ).toReal =\n          1 + h m (m - k) * (ρ 0 0).re + h m k * (ρ 1 1).re + j m k * (ρ 0 1).re\n",
+    "state": "preparing",
+    "target_digest": "a47f5b74a72ab7d12118531bc6a492752bc4747c1d4ce606547e748b1f2acacd"
+  },
+  "target_id": "proposition"
+}

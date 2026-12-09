@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifier includes singular transition matrices, zero transition matrices when the other is unitary, and nonnormal matrices.",
+      "clause": "normalized-transition-pair",
+      "conclusion": "Every such pair is in the domain of the conjecture and must admit the shared coefficients for each allowed segment.",
+      "definitions": "Fin 2 gives the two matrix indices, conjugate transpose is the paper’s adjoint, and the Lean matrix numeral one is the identity.",
+      "dependencies": "Matrix adjoint, multiplication and identity are supplied by Mathlib. Paper (1.2) and (1.14) specialize to this two-transition rule.",
+      "hypotheses": "The exact normalization is l adjoint times l plus r adjoint times r equal to the identity. All normalized pairs are admitted.",
+      "nonvacuity": "Taking the left transition to be the identity and the right transition to be zero satisfies this hypothesis.",
+      "quantifiers": "Both transition matrices are universally quantified as arbitrary complex two-by-two matrices before the choice of coefficients.",
+      "scope_and_credit": "Remark 5.3 extends the conjectured form to every normalized pair. The three named matrix entries fix the internal dimension for this registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m at least three, natural subtraction m minus one agrees with integer subtraction. Neither endpoint is an initial site.",
+      "clause": "segment-and-interior-start",
+      "conclusion": "The conclusion covers the walk from every interior site on each allowed finite segment.",
+      "definitions": "The segment has m plus one sites numbered from zero to m. The first-absorption predicate in Target defines its endpoints.",
+      "dependencies": "Target uses natural indices for m and k and integer positions for signed steps, so subtraction in positions preserves left moves.",
+      "hypotheses": "Theorem 1.7 and Corollary 5.2 supply m at least three and the interior range from one through m minus one.",
+      "nonvacuity": "At the smallest allowed size m equal to three, there are two permitted starts, one and two.",
+      "quantifiers": "The interval size m is universal after the pair. Both coefficient obligations range over every k in the same interior interval.",
+      "scope_and_credit": "Page 5 Theorem 1.7 spells out the same interval and start used by the gambler’s ruin conjecture in Remark 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only entries at the fixed m and interior sites or their reflections are inspected. Total functions allow arbitrary extensions away from these indices.",
+      "clause": "shared-real-coefficients",
+      "conclusion": "The same two functions serve the reflection identity and every real-mean equality for that interval and pair.",
+      "definitions": "Lean represents the two real coefficient functions as natural-number functions of interval size and starting site.",
+      "dependencies": "This obligation depends on the ordering of the quantifiers in Target and the meaning of the entries of a complex density matrix.",
+      "hypotheses": "The allowed dimensions, normalized pair and interval bound are already in scope when the coefficient witnesses are chosen.",
+      "nonvacuity": "Every allowable interval has interior sites, so a common function assignment places actual simultaneous restrictions across starts and states.",
+      "quantifiers": "The pair and interval are fixed first. A single existential choice of h and j precedes both universal quantifiers over the start and density.",
+      "scope_and_credit": "Remark 5.3 describes h and j as functions of the interval and start. Their allowed pair dependence follows from the universal extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an interior midpoint when m is even, the equality forces j to vanish there. At m equal to three it pairs sites one and two.",
+      "clause": "reflection-antisymmetry",
+      "conclusion": "The coefficient j at k equals the additive inverse of j at the reflected site, with the same m in both evaluations.",
+      "definitions": "The reflected site is m minus k, the reflection of k across the midpoint of the closed segment.",
+      "dependencies": "Lean uses real negation and natural subtraction. The interior bounds make the reflection involutive over the relevant sites.",
+      "hypotheses": "The start bound forces the reflected site into the interior, so the same coefficient function is evaluated at both sites.",
+      "nonvacuity": "For every allowed segment the zero function satisfies the reflection identity itself, which is a conjunct distinct from the mean equality.",
+      "quantifiers": "For the same chosen j and fixed m, the identity must hold for every interior k independently of the initial density.",
+      "scope_and_credit": "This is the identity immediately following equation (5.33) in Remark 5.3 for the coefficient of the real off-diagonal entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-one densities and mixed states are admissible because the source condition is semidefiniteness and trace one.",
+      "clause": "initial-density",
+      "conclusion": "All densities are covered by the target, including states with a nonzero imaginary off-diagonal entry.",
+      "definitions": "IsDensity is positive semidefiniteness of a complex two-by-two matrix together with matrix trace equal to one.",
+      "dependencies": "Mathlib supplies PosSemidef and matrix trace. The final affine expression uses the real parts of the relevant entries.",
+      "hypotheses": "Positive semidefiniteness includes Hermitian symmetry, so the diagonal entries used in the formula are real.",
+      "nonvacuity": "The density with diagonal entries one and zero is positive semidefinite and trace one, so the density domain is inhabited.",
+      "quantifiers": "For each permitted start and the fixed coefficient functions, the equality is required for every matrix satisfying IsDensity.",
+      "scope_and_credit": "Equation (1.1) supplies the author’s density definition, and equation (5.33) uses their one-based indexing in dimension two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An interior start excludes an empty absorbing word, and the strict prefixes exclude an endpoint visit followed by further motion.",
+      "clause": "first-absorption-event",
+      "conclusion": "The predicate selects exactly the walks that reach either endpoint for the first time at the word length.",
+      "definitions": "A Boolean records the direction. True adds one and uses R, and false subtracts one and uses L. Positions are integers.",
+      "dependencies": "Position sums signed increments over the indicated prefix. The same direction labels enter the operator product in Target.",
+      "hypotheses": "The walker begins at an interior site and every position before the final step lies strictly between zero and m.",
+      "nonvacuity": "At k equal to one a one-step left word is an eligible path, which has unit probability when the left matrix is the identity.",
+      "quantifiers": "For a fixed word and start, every strict prefix is tested. The full word must end at one of the two endpoints.",
+      "scope_and_credit": "Equation (1.14) sets the left and right transitions. Equations (5.1) and (5.3) first project off both endpoints and monitor the specified final endpoint set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Words with zero probability contribute zero without conditional normalization. Ineligible words are assigned zero by the indicator.",
+      "clause": "ordered-path-trace",
+      "conclusion": "The real trace taken by Lean equals the unnormalized branch probability, and their sum is the probability of first absorption at that time.",
+      "definitions": "Each W is the product with the last step on the left, and the mass of a branch is the trace of W rho W adjoint.",
+      "dependencies": "List.sections enumerates the binary choices, wordOperator reverses before multiplying, and firstAbsorbs filters by the endpoint event.",
+      "hypotheses": "For a positive semidefinite rho this conjugated matrix remains positive semidefinite, so the trace is real and nonnegative.",
+      "nonvacuity": "For a left identity step from site one the branch trace is the trace of rho and equals one for every admissible rho.",
+      "quantifiers": "For each step count, the finite sum ranges over all words of that length and retains exactly the first-absorption words.",
+      "scope_and_credit": "Paper (1.3) and (1.4) give the trace rule and ordered conjugations. Page 8 defines first-visit probabilities by summing the allowed path traces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For defective absorption distributions the series weights only finite absorption times. Equation (5.4) adds one where this series adds total absorption probability.",
+      "clause": "first-absorption-series",
+      "conclusion": "The displayed series beginning at one agrees term by term with the Lean sum because the time-zero term is zero.",
+      "definitions": "The quantity is the sum of each finite-time first-absorption probability multiplied by its time, represented in the extended nonnegative reals.",
+      "dependencies": "The branch-probability sum feeds ENNReal.ofReal and then the nonnegative weighted infinite sum. Finiteness is checked separately in the target.",
+      "hypotheses": "With a density matrix, each absorbed mass is nonnegative, and ENNReal.ofReal therefore preserves that probability.",
+      "nonvacuity": "For a deterministic left walk from site one all probability is at time one, so this series has value one.",
+      "quantifiers": "For each fixed pair, interval, start and density the series sums over all natural step counts, with the summands determined by that walk.",
+      "scope_and_credit": "The choice follows the explicit convention of equation (2.12), applied to the monitored pair of endpoints from (5.3). The two conventions agree at total absorption one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive probability of never reaching an endpoint is treated by the specified weighted series convention, which counts the finite hitting times.",
+      "clause": "finite-mean",
+      "conclusion": "Lean requires a value different from the upper element before the real-valued equality, expressing the finite value implicit in (5.33).",
+      "definitions": "The upper element in the extended nonnegative reals represents divergence of the first-absorption series.",
+      "dependencies": "The explicit non-top condition prevents the real projection from assigning a finite formula to a divergent extended-real value.",
+      "hypotheses": "The walk obeys the ambient normalization, segment and density hypotheses. The statement imposes no extra absorption hypothesis.",
+      "nonvacuity": "The pinned refutation uses two finite means, one and two. Its contradiction concerns the affine equality at these finite values.",
+      "quantifiers": "Finiteness must hold for every permitted start and every initial density for the given pair and interval.",
+      "scope_and_credit": "The finite right-hand side of equation (5.33) motivates this obligation for the particular series defined in paper (2.12) and the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no extra imaginary-entry term in equation (5.33), and the same constant one occurs for every interior site.",
+      "clause": "affine-formula",
+      "conclusion": "The constant is one. The first diagonal coefficient is evaluated at m minus k, the second at k, and j at k multiplies the real upper-right entry.",
+      "definitions": "Paper indices 11, 22 and 12 correspond to Lean entries 0 0, 1 1 and 0 1. The diagonal real parts equal the diagonal entries.",
+      "dependencies": "This equality uses the first-absorption series, the density definition, and the real coordinate projection in the frozen target.",
+      "hypotheses": "The finite-series assumption makes its Lean toReal value the represented mean. Hermitian density guarantees real diagonal entries.",
+      "nonvacuity": "The two densities in the pinned result share the three real coordinates and have distinct finite means at the same permitted pair, interval and site.",
+      "quantifiers": "The formula is required at every interior site and for every density with the coefficients chosen once per transition pair and interval.",
+      "scope_and_credit": "Equation (5.33) belongs to Jacq and Lardizabal. TrureTuring’s later result refutes the universal extension using a particular normalized complex pair.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d52e3b108aac418506285121f08dce06493db3c3374fa699d85f064a6411de58",
+  "repository": "lean4human/L4H-20261209-174501-1C0C-JacqLardizabalOQWGamblerMeanHittingTime",
+  "reviewer_operation": "site-review-U5xjqFxCwP8XDBMO8Tql3pDeGk0iVGSM3Us-LJqKr58",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and definitions account for the normalization, size and interior bounds, common real coefficients, reflection identity, admissible densities, stopped-path trace, weighted mean and finite affine equality. Paper Remark 5.3 and (5.33) give the formula and quantifier, Theorem 1.7 specifies the interval, and (1.1), (1.14), (2.11)–(2.12) and (5.1)–(5.3) account for the definitions. The frozen proposition uses the finite-time first-visit sum explicitly given in (2.12). When the total first-absorption probability is below one, adding it to the derivative yields this sum, whereas (5.4) adds one. The later pinned refutation compares two initial states that each absorb with probability one, so it also answers the conjectural affine form under the generating-function reading. Both portal languages state the same quantified problem and weighted series. The original conjecture and the later formal disproof retain their separate attributions.",
+  "source_digest": "2bd8ce4fa893261c733fa3025710bc8191d16b62707d534ba88d38be92ce308a",
+  "target_id": "proposition"
+}

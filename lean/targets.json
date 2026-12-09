@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174501-1C0C-JacqLardizabalOQWGamblerMeanHittingTime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $L,R\\in M_2(\\mathbb C)$ with $L^*L+R^*R=I_2$ and every integer $M\\ge 3$, consider the nearest-neighbor open quantum walk on $\\{0,\\ldots,M\\}$ with absorbing endpoints. Is the following true? There are real coefficient functions $h,j$ of $(M,k)$, chosen for the pair $(L,R)$ and the interval, such that $j(M,k)=-j(M,M-k)$ for every $1\\le k\\le M-1$ and such that, for every such $k$ and every initial density matrix $\\rho$, the first-absorption mean is finite and satisfies\n\n$$\nE_{k,\\rho}(\\tau)\n=1+h(M,M-k)\\rho_{11}+h(M,k)\\rho_{22}+j(M,k)\\operatorname{Re}(\\rho_{12}).\n$$",
+          "title": "Jacq–Lardizabal mean hitting time conjecture for the open quantum gambler’s ruin",
+          "value": "The formula would determine the absorption mean from the two diagonal entries and the real part of the off-diagonal entry of the initial density, with a reflection identity for the last coefficient."
+        },
+        "zh": {
+          "statement": "对任意满足 $L^*L+R^*R=I_2$ 的 $L,R\\in M_2(\\mathbb C)$ 和任意整数 $M\\ge 3$，考虑 $\\{0,\\ldots,M\\}$ 上两端吸收的最近邻开放量子游走。是否存在依矩阵对 $(L,R)$ 和区间选取的实值系数函数 $h,j$，使每个 $1\\le k\\le M-1$ 都满足 $j(M,k)=-j(M,M-k)$，且对每个这样的 $k$ 及每个初始密度矩阵 $\\rho$，首次吸收时间的均值有限并满足下式？\n\n$$\nE_{k,\\rho}(\\tau)\n=1+h(M,M-k)\\rho_{11}+h(M,k)\\rho_{22}+j(M,k)\\operatorname{Re}(\\rho_{12}).\n$$",
+          "title": "开放量子赌徒破产问题的 Jacq–Lardizabal 平均首达时间猜想",
+          "value": "该公式若成立，只需初始密度矩阵的两个对角元与一个非对角元的实部即可确定首吸收均值，且最后一项的系数满足关于区间中点的反对称关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas S. Jacq",
+          "Carlos F. Lardizabal"
+        ],
+        "locator": "arXiv:1701.08400v3, p. 19, §5, Remark 5.3, equation (5.33) and the final two sentences. The interval and transition assumptions are in §1.2, p. 5, Theorem 1.7. First visits are defined in §2.5, p. 8, equations (2.11)–(2.12), and §5, pp. 16–17.",
+        "path": "README.md",
+        "prior_credit": "Jacq and Lardizabal give the Hadamard formula in Theorem 1.6 and a first-visit generating-function representation in Theorem 1.7. Corollary 5.2, equations (5.29)–(5.30), states the proposed form for the particular family (5.5) with $0<t<1$. Remark 5.3 proposes the universal extension.",
+        "revision": "b55be0f44f0d5974cc27f055e81fbcd5ea108ef2",
+        "sha256": "2bd8ce4fa893261c733fa3025710bc8191d16b62707d534ba88d38be92ce308a"
+      },
+      "state": "preparing",
+      "target_digest": "a47f5b74a72ab7d12118531bc6a492752bc4747c1d4ce606547e748b1f2acacd"
+    }
+  }
 }

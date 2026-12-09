@@ -24,6 +24,30 @@
           "value": "该公式若成立，只需初始密度矩阵的两个对角元与一个非对角元的实部即可确定首吸收均值，且最后一项的系数满足关于区间中点的反对称关系。"
         }
       },
+      "review": {
+        "boundary_cases": "An interior start excludes time-zero absorption. Reflection preserves the interior range and forces the midpoint coefficient to vanish when an interior midpoint exists.",
+        "correspondence": {
+          "conclusion": "For each pair and interval, common real functions satisfy reflection antisymmetry for j and the finite affine mean equality for every interior start and density.",
+          "correspondence": "The frozen README and Target encode the same first-absorption words, ordered branch trace and weighted series. The one-based paper entries 11, 22 and 12 are Lean entries 0 0, 1 1 and 0 1.",
+          "definitions": "Equation (1.1) defines density matrices and (1.14) defines the steps. The first-visit path traces and weighting in (2.11)–(2.12) are applied to the endpoint monitoring of (5.1)–(5.3).",
+          "hypotheses": "A normalized pair of complex two-by-two left and right matrices acts on the nearest-neighbor walk on the segment from zero to m, with m at least three and positive-semidefinite trace-one initial density at any interior start.",
+          "reviewer": "site-review-U5xjqFxCwP8XDBMO8Tql3pDeGk0iVGSM3Us-LJqKr58",
+          "scope": "The registration takes the paper’s first-visit sum (2.12) for the two endpoints. When absorption probability is below one, the expression in (5.4) instead adds one to the derivative term. The fixed refutation witnesses absorb with probability one and distinguish the two means under both conventions.",
+          "source_statement": "The source is arXiv:1701.08400v3, p. 19, §5, Remark 5.3, equation (5.33) and its continuation on the normalized-pair quantifier. The finite interval convention is in Theorem 1.7."
+        },
+        "dependencies": "The frozen file imports Mathlib. The standalone solution imports the frozen Target and the pinned TrureTuring refutation. Proof checking is assigned to the repository CI.",
+        "domains": "Complex two-dimensional internal states and transition matrices, natural interval and start indices, integer positions, Boolean words, real coefficients, and extended nonnegative first-absorption sums.",
+        "evidence": {
+          "audit_sha256": "2ae3fcaf0466d18d02d9981d0b8682b3976aa99875c11f0e5be4af0dac709865",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d52e3b108aac418506285121f08dce06493db3c3374fa699d85f064a6411de58"
+        },
+        "nonvacuity": "Left identity and right zero give a normalized walk, and rank-one projections give admissible densities. The pinned counterexample instantiates the allowed size three and start one.",
+        "preparer": "site-publication-b55be0f44f0d5974cc27f055e81fbcd5ea108ef2",
+        "reviewer": "site-review-U5xjqFxCwP8XDBMO8Tql3pDeGk0iVGSM3Us-LJqKr58",
+        "source_sha256": "2bd8ce4fa893261c733fa3025710bc8191d16b62707d534ba88d38be92ce308a",
+        "target_digest": "a47f5b74a72ab7d12118531bc6a492752bc4747c1d4ce606547e748b1f2acacd"
+      },
       "source": {
         "authors": [
           "Thomas S. Jacq",
@@ -35,7 +59,7 @@
         "revision": "b55be0f44f0d5974cc27f055e81fbcd5ea108ef2",
         "sha256": "2bd8ce4fa893261c733fa3025710bc8191d16b62707d534ba88d38be92ce308a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a47f5b74a72ab7d12118531bc6a492752bc4747c1d4ce606547e748b1f2acacd"
     }
   }
